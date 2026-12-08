@@ -780,6 +780,29 @@ summary:focus-visible {
   padding: var(--space-3) 0 var(--space-5);
 }
 
+/* ARRVD: "does / doesn't" (two cards; one column under 900px via the responsive .feature-grid rule) */
+.feature-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.arrvd-scope-title {
+  margin-top: var(--space-5);
+}
+
+.arrvd-scope {
+  padding-bottom: 0;
+}
+
+.arrvd-scope ul {
+  margin: 0;
+  padding-left: 1.2em;
+  text-align: left;
+}
+
+.arrvd-scope li + li {
+  margin-top: 0.5em;
+}
+
 .feature-card {
   background: #fff;
   border: 1px solid var(--border-soft);
