@@ -73,8 +73,14 @@
   var STORE_PRODUCTS = {"app_store:6801533488":"mojitsunagi","app_store:6813303271":"arrvd","web:celestial.futodama.app":"celestial_oracle"}; // store:app id → product_id
   // END GENERATED SITE PRODUCTS
 
-  // First path segment after the optional /ja/ ("/ja/arrvd/terms/" → "arrvd"), or null.
+  // First path segment after the optional /ja/ ("/ja/arrvd/terms/" → "arrvd"), or null. A work page under
+  // /works/ is its own section ("/ja/works/some-story/" → "works/some-story") once the registry has that slug;
+  // any other /works/ path stays "works", so no work is ever counted as another work.
   function sectionOf(path) {
+    var work = /^\/(?:ja\/)?(works\/[a-z0-9][a-z0-9-]{0,39})\//.exec(path);
+    if (work && Object.prototype.hasOwnProperty.call(SITE_PRODUCTS, work[1])) {
+      return work[1];
+    }
     var match = /^\/(?:ja\/)?([a-z0-9][a-z0-9-]{0,39})\//.exec(path);
     return match && match[1] !== "ja" ? match[1] : null;
   }
@@ -94,8 +100,11 @@
     return /^[a-z][a-z0-9_]{1,31}$/.test(token) && token !== "site" ? token : "site";
   }
 
-  // A product's top page ("/arrvd/", "/ja/arrvd/"): the target of product_interest.
+  // A product's top page ("/arrvd/", "/ja/arrvd/", a registered "/works/<slug>/"): the target of product_interest.
   function isProductPage(path) {
+    if (/^\/(?:ja\/)?works\/[a-z0-9][a-z0-9-]{0,39}\/$/.test(path)) {
+      return sectionOf(path) !== "works" && productOfPath(path) !== "site";
+    }
     return /^\/(?:ja\/)?[a-z0-9][a-z0-9-]{0,39}\/$/.test(path) && productOfPath(path) !== "site";
   }
 

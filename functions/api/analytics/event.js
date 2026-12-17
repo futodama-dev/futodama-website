@@ -34,8 +34,8 @@ const LANGS = new Set(["en", "ja"]);
 
 // Canonical site paths — the top page, a section ("/about/", "/arrvd/") and a section's privacy /
 // terms / support page, with an optional "/ja/" prefix; anything else (404s, invitation links,
-// files, …) is stored as "other".
-const PAGE_PATH = /^\/(?:ja\/)?(?:[a-z0-9][a-z0-9-]{0,39}\/(?:privacy\/|terms\/|support\/)?)?$/;
+// files, …) is stored as "other". A work page "/works/<slug>/" (also under "/ja/") is kept as it is.
+const PAGE_PATH = /^\/(?:ja\/)?(?:[a-z0-9][a-z0-9-]{0,39}\/(?:privacy\/|terms\/|support\/)?|works\/[a-z0-9][a-z0-9-]{0,39}\/)?$/;
 // Campaign values (utm_* / src·med·cmp·cnt): short, URL-safe tokens only — no "@", spaces or free text.
 const CAMPAIGN_VALUE = /^[A-Za-z0-9._~-]{1,64}$/;
 
