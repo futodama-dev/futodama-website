@@ -69,8 +69,8 @@
   // generated — never edit it by hand: npm run registry -- site-config --site <this repo> --write
   // BEGIN GENERATED SITE PRODUCTS — npm run registry -- site-config (futodama-analytics). Do not edit by hand.
   var SITE_SECTIONS = ["","about","legal","privacy","support","terms"]; // brand pages (first path segment; "" = top)
-  var SITE_PRODUCTS = {"arrvd":"arrvd","celestial-oracle":"celestial_oracle","mojitsunagi":"mojitsunagi"}; // site slug → product_id
-  var STORE_PRODUCTS = {"app_store:6801533488":"mojitsunagi","app_store:6813303271":"arrvd","web:celestial.futodama.app":"celestial_oracle"}; // store:app id → product_id
+  var SITE_PRODUCTS = {"arrvd":"arrvd","celestial-oracle":"celestial_oracle","mojitsunagi":"mojitsunagi","works/the-day-the-draft-notice-came":"the_day_the_draft_notice_came"}; // site slug → product_id
+  var STORE_PRODUCTS = {"app_store:6801533488":"mojitsunagi","app_store:6813303271":"arrvd","web:celestial.futodama.app":"celestial_oracle","web:the-day-the-draft-notice-came.pages.dev":"the_day_the_draft_notice_came"}; // store:app id → product_id
   // END GENERATED SITE PRODUCTS
 
   // First path segment after the optional /ja/ ("/ja/arrvd/terms/" → "arrvd"), or null. A work page under

@@ -199,4 +199,17 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://futodama.app/arrvd/support/"/>
   </url>
 
+  <url>
+    <loc>https://futodama.app/works/the-day-the-draft-notice-came/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://futodama.app/works/the-day-the-draft-notice-came/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://futodama.app/ja/works/the-day-the-draft-notice-came/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://futodama.app/works/the-day-the-draft-notice-came/"/>
+  </url>
+  <url>
+    <loc>https://futodama.app/ja/works/the-day-the-draft-notice-came/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://futodama.app/works/the-day-the-draft-notice-came/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://futodama.app/ja/works/the-day-the-draft-notice-came/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://futodama.app/works/the-day-the-draft-notice-came/"/>
+  </url>
+
 </urlset>
