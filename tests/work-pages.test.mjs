@@ -100,7 +100,9 @@ test("pages: footer, top card, sitemap and privacy point to the work; existing p
   for (const p of ["ja/index.html", "ja/privacy/index.html", "ja/arrvd/index.html"]) {
     assert.ok(read(p).includes(`<li><a href="${JA}">召集令状が届いた日</a></li>`), p);
   }
-  assert.ok(read("index.html").includes(`<a href="${EN}" class="link-arrow">About The Day the Draft Notice Came &rarr;</a>`), "card text as approved (D-40)");
+  // top card (D-51): en "About this story →" (Option 1); the product links list keeps the full name; ja as proposed
+  assert.ok(/aria-labelledby="draft-notice-heading"[\s\S]*?<a href="\/works\/the-day-the-draft-notice-came\/" class="link-arrow">About this story &rarr;<\/a>[\s\S]*?<\/article>/.test(read("index.html")), "en card link (D-51 Option 1)");
+  assert.ok(read("index.html").includes(`<li><a href="${EN}" class="link-arrow">About The Day the Draft Notice Came &rarr;</a></li>`), "product links list");
   assert.ok(read("ja/index.html").includes(`<a href="${JA}" class="link-arrow">召集令状が届いた日について &rarr;</a>`));
   const sitemap = read("sitemap.xml");
   assert.ok(sitemap.includes(`<loc>https://futodama.app${EN}</loc>`) && sitemap.includes(`<loc>https://futodama.app${JA}</loc>`));

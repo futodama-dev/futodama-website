@@ -1,0 +1,27 @@
+/* 『召集令状が届いた日』の作品ページだけの追加（STEP 09-E）。HP 共通の style.css の後に読む。
+   名前はすべて .work- で始まる。色・書体・余白は HP の変数（--navy・--radius・--space-* など）を使う。 */
+.work-sub { color: var(--navy); font-weight: 600; margin-left: auto; margin-right: auto; }
+.work-kv { padding: 0 0 var(--space-3); }
+.work-kv .container { max-width: 900px; }
+.work-kv img { width: 100%; height: auto; border-radius: var(--radius); }
+.work-intro { padding-top: var(--space-4); }
+.work-intro .container { max-width: 680px; }
+.work-question { color: var(--navy); font-weight: 700; font-size: 1.15rem; }
+.work-features { list-style: none; padding: 0; margin: var(--space-3) auto var(--space-4); max-width: 26em; text-align: left; }
+.work-features li { position: relative; padding-left: 20px; margin: 0 0 6px; }
+.work-features li::before { content: ""; position: absolute; left: 2px; top: 0.7em; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+.work-trailer video { width: 100%; height: auto; border-radius: var(--radius); background: #111; }
+.work-note { font-size: 0.9rem; margin: var(--space-1) auto 0; text-align: center; }
+.work-chars { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.work-char { background: #fff; border: 1px solid var(--border-soft); border-radius: var(--radius); padding: var(--space-3); }
+.work-char h3 { margin: 0 0 2px; }
+.work-char-meta { color: var(--navy); font-weight: 600; margin: 0 0 6px; }
+.work-char p:last-child { margin-bottom: 0; }
+.work-privacy ul { padding-left: 1.2em; margin: 0; }
+.work-privacy li { margin: 0 0 var(--space-1); }
+.work-sign { font-weight: 600; color: var(--navy); }
+.work-cta-bottom { margin-top: var(--space-3); }
+@media (max-width: 640px) {
+  .work-chars { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .work-char { padding: var(--space-2); }
+}
