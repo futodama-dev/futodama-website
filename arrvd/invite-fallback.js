@@ -68,9 +68,15 @@
 
   // LINE's in-app browser opens a link in the default browser when it carries openExternalBrowser=1;
   // the app accepts an invitation link with a query (invitation_link.dart). Same page, same token after "#".
-  if (/\sLine\//.test(navigator.userAgent || "")) {
+  // The button names Safari on an iPhone (the page's own text) and "browser" on Android (its
+  // data-invite-line-android-label), set as plain text only.
+  var ua = navigator.userAgent || "";
+  if (/\sLine\//.test(ua)) {
+    var android = /Android/.test(ua);
     all("[data-invite-line-safari]").forEach(function (a) {
       a.setAttribute("href", location.origin + path + "?openExternalBrowser=1#" + token);
+      var label = a.getAttribute("data-invite-line-android-label");
+      if (android && label) a.textContent = label;
       a.hidden = false;
     });
   }

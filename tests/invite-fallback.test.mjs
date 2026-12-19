@@ -302,6 +302,76 @@ test("LINE's in-app browser gets an Open in Safari button for the same page; oth
   }
 });
 
+// --- STEP 302 (C-2 W1, approval 181): OS-neutral wording ---------------------------------------
+
+// The page as it was before W1 (origin/main e52dae9): a fixed commit, not a moving branch name.
+const BEFORE_W1 = execFileSync("git", ["show", "e52dae9:arrvd/invite-fallback.html"], { encoding: "utf8" });
+const sectionsOf = (html) =>
+  Object.fromEntries([...html.replace(/\r\n/g, "\n").matchAll(/data-invite-lang="(\w+)"[\s\S]*?(?=data-invite-lang="|<\/main>)/g)].map((m) => [m[1], m[0]]));
+const blocks = (html, tag) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*?<\\/${tag}>`, "g"))].map((m) => m[0]);
+
+test("W1: ARRVD is not called an iPhone-only app; a computer points to a smartphone", () => {
+  for (const phrase of ["an iPhone app", "ARRVD is an iPhone app", "on your iPhone", "iPhone アプリ", "iPhone のアプリです", "iPhone で招待", "aplikasi iPhone", "pada iPhone anda"]) {
+    assert.ok(!PAGE.includes(phrase), phrase);
+  }
+  const s = sectionsOf(PAGE);
+  assert.ok(s.en.includes("a smartphone app") && s.en.includes("on your smartphone"));
+  assert.ok(s.ja.includes("スマートフォンのアプリ") && s.ja.includes("スマートフォンで招待のメッセージ"));
+  assert.ok(s.ms.includes("aplikasi telefon pintar") && s.ms.includes("pada telefon pintar anda"));
+});
+
+test("W1: the browser section has an iPhone part with the same steps as before, and an Android part", () => {
+  const before = sectionsOf(BEFORE_W1);
+  const after = sectionsOf(PAGE);
+  const heading = { en: "Open it in your browser instead", ja: "ブラウザで開くには", ms: "Buka dalam pelayar" };
+  const prep = { en: "the Android version is in preparation", ja: "Android 版は準備中です", ms: "versi Android sedang disediakan" };
+  for (const lang of ["en", "ja", "ms"]) {
+    assert.ok(after[lang].includes(`<h3>${heading[lang]}</h3>\n          <h4>iPhone</h4>`), `${lang}: heading + iPhone`);
+    assert.ok(after[lang].includes("<h4>Android</h4>"), `${lang}: Android`);
+    assert.ok(after[lang].includes(prep[lang]), `${lang}: Android in preparation`);
+    assert.ok(!/play\.google|Google Play/.test(after[lang]), `${lang}: no Play link yet (W2)`);
+    // The iPhone list right after the old Safari heading is kept word for word.
+    const oldIphoneList = blocks(before[lang], "ul")[0];
+    assert.ok(after[lang].includes(`<h4>iPhone</h4>\n          ${oldIphoneList}`), `${lang}: iPhone steps unchanged`);
+    // The 3 steps, the copy / manual / incomplete texts, the noscript text and "About invitations" are unchanged.
+    assert.deepEqual(blocks(after[lang], "ol"), blocks(before[lang], "ol"), `${lang}: 3 steps`);
+    for (const tag of ["noscript", "textarea"]) assert.deepEqual(blocks(after[lang], tag), blocks(before[lang], tag), `${lang}: ${tag}`);
+    assert.equal(blocks(after[lang], "ul").at(-1), blocks(before[lang], "ul").at(-1), `${lang}: About invitations`);
+    const paras = (html) => [...html.matchAll(/<p class="invite-status"[\s\S]*?<\/p>/g)].map((m) => m[0]);
+    assert.deepEqual(paras(after[lang]), paras(before[lang]), `${lang}: status texts`);
+  }
+});
+
+test("W1: outside the three language sections, nothing changed (head, header, footer, script tag)", () => {
+  const outside = (html) => html.replace(/\r\n/g, "\n").replace(/<section lang="\w+" data-invite-lang[\s\S]*?<\/section>\n/g, "");
+  assert.equal(outside(PAGE), outside(BEFORE_W1));
+});
+
+test("W1: LINE on Android labels the button “browser”; LINE on iPhone keeps Safari; the link is the same", async () => {
+  const address = `https://futodama.app/arrvd/invite/${ID}#${TOKEN}`;
+  const expectHref = `https://futodama.app/arrvd/invite/${ID}?openExternalBrowser=1#${TOKEN}`;
+  const androidLine = "Mozilla/5.0 (Linux; Android 14; 23124RA7EO Build/UKQ1.231003.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 Line/14.20.1/IAB";
+  let page = await run(address, { userAgent: androidLine });
+  const labels = { en: "Open in browser", ja: "ブラウザで開く", ms: "Buka dalam pelayar" };
+  for (const lang of ["en", "ja", "ms"]) {
+    const a = page.pick("[data-invite-line-safari]", lang)[0];
+    assert.equal(a.hidden, false);
+    assert.equal(a.attrs.href, expectHref);
+    assert.equal(a.textContent, labels[lang], lang);
+  }
+  page = await run(address, { userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari Line/14.18.0" });
+  for (const a of page.pick("[data-invite-line-safari]")) {
+    assert.equal(a.hidden, false);
+    assert.equal(a.attrs.href, expectHref);
+    assert.equal(a.textContent, undefined, "the page's own Safari text is kept");
+  }
+  // Android outside LINE (Chrome): no button, the copy still works.
+  page = await run(address, { userAgent: "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36" });
+  assert.ok(page.pick("[data-invite-line-safari]").every((el) => el.hidden && !el.attrs.href && el.textContent === undefined));
+  await page.click("[data-invite-copy]", "en");
+  assert.deepEqual(page.copied, [APP_LINK]);
+});
+
 test("one language at a time, from the device language; the buttons switch it without touching the address", async () => {
   const cases = [[["ja-JP"], "ja"], [["ms-MY", "en"], "ms"], [["en-MY"], "en"], [["zh-CN", "ja"], "ja"], [["fr-FR"], "en"], [[], "en"]];
   for (const [languages, lang] of cases) {
