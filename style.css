@@ -1646,6 +1646,56 @@ html[lang="ja"] .home-hero h1 {
   width: 150px;
 }
 
+.mini-card--draft-notice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.mini-card--draft-notice .mini-card-draft-text > p {
+  margin: 0 0 var(--space-2);
+}
+
+.mini-card-draft-visual {
+  margin: 0;
+}
+
+.device--draft {
+  width: 180px;
+  padding: 7px;
+  border-radius: 28px;
+  background: #1c1a18;
+  box-shadow: 0 12px 28px rgba(31, 42, 55, 0.16), 0 2px 8px rgba(31, 42, 55, 0.08);
+}
+
+.device--draft img {
+  display: block;
+  border-radius: 22px;
+  background: #121110;
+}
+
+.mini-card-draft-visual figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--charcoal);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .mini-card--draft-notice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mini-card-draft-visual {
+    justify-self: center;
+  }
+
+  .device--draft {
+    width: 160px;
+  }
+}
+
 .home-product-links {
   list-style: none;
   display: flex;
