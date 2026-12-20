@@ -1646,53 +1646,71 @@ html[lang="ja"] .home-hero h1 {
   width: 150px;
 }
 
+/* The Day the Draft Notice Came on the home page: same composition and image size as the
+   Celestial Oracle card (72px / 56px 2:3 image with a caption, heading and text beside it, link below). */
 .mini-card--draft-notice {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-3);
+  grid-template-columns: 72px minmax(0, 1fr);
+  column-gap: var(--space-3);
   align-items: center;
+  align-content: start;
 }
 
-.mini-card--draft-notice .mini-card-draft-text > p {
-  margin: 0 0 var(--space-2);
-}
-
-.mini-card-draft-visual {
+.draft-card-figure {
+  grid-row: 1 / span 2;
   margin: 0;
 }
 
-.device--draft {
-  width: 180px;
-  padding: 7px;
-  border-radius: 28px;
-  background: #1c1a18;
-  box-shadow: 0 12px 28px rgba(31, 42, 55, 0.16), 0 2px 8px rgba(31, 42, 55, 0.08);
-}
-
-.device--draft img {
+.draft-card-figure img {
   display: block;
-  border-radius: 22px;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
   background: #121110;
 }
 
-.mini-card-draft-visual figcaption {
-  margin-top: 8px;
-  font-size: 0.8rem;
+.draft-card-figure figcaption {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  line-height: 1.3;
   color: var(--charcoal);
   text-align: center;
 }
 
+.mini-card--draft-notice .mini-card-head {
+  align-self: end;
+  margin-bottom: 4px;
+}
+
+.mini-card--draft-notice > p {
+  grid-column: 2;
+  align-self: start;
+  margin: 0;
+}
+
+.mini-card--draft-notice .mini-card-cta {
+  grid-column: 1 / -1;
+  margin-top: var(--space-2);
+}
+
 @media (max-width: 640px) {
   .mini-card--draft-notice {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: var(--space-2);
   }
 
-  .mini-card-draft-visual {
-    justify-self: center;
+  .draft-card-figure {
+    grid-row: 1;
   }
 
-  .device--draft {
-    width: 160px;
+  .mini-card--draft-notice .mini-card-head {
+    align-self: center;
+    margin-bottom: 0;
+  }
+
+  .mini-card--draft-notice > p {
+    grid-column: 1 / -1;
+    margin-top: 12px;
   }
 }
 
