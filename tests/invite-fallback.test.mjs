@@ -304,8 +304,8 @@ test("LINE's in-app browser gets an Open in Safari button for the same page; oth
 
 // --- STEP 302 (C-2 W1, approval 181): OS-neutral wording ---------------------------------------
 
-// The page as it was before W1 (origin/main e52dae9): a fixed commit, not a moving branch name.
-const BEFORE_W1 = execFileSync("git", ["show", "e52dae9:arrvd/invite-fallback.html"], { encoding: "utf8" });
+// The page as it was just before publishing W1 (origin/main 4431c7a): a fixed commit, not a moving branch name.
+const BEFORE_W1 = execFileSync("git", ["show", "4431c7a:arrvd/invite-fallback.html"], { encoding: "utf8" });
 const sectionsOf = (html) =>
   Object.fromEntries([...html.replace(/\r\n/g, "\n").matchAll(/data-invite-lang="(\w+)"[\s\S]*?(?=data-invite-lang="|<\/main>)/g)].map((m) => [m[1], m[0]]));
 const blocks = (html, tag) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*?<\\/${tag}>`, "g"))].map((m) => m[0]);
