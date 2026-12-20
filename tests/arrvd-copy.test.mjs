@@ -1,6 +1,6 @@
 // ARRVD marketing copy on the home and ARRVD product pages (EN and JA): no promise the product can't keep,
 // no misleading claim about location, and the same facts in both languages as the published ARRVD
-// Privacy Policy, Terms of Use and Support pages (iPhone; Malaysia and Japan; Organizers 18+, Members 13+;
+// Privacy Policy, Terms of Use and Support pages (iPhone; Malaysia, Japan and Singapore; Organizers 18+, Members 13+;
 // guardian consent for 13–17; records deleted after 7 days; detection not guaranteed; not an emergency service).
 // Run: node --test tests/
 
@@ -53,8 +53,8 @@ test("no promise ARRVD can't keep and no claim that ARRVD doesn't use location",
 
 test("the home and ARRVD pages state the published facts in both languages", () => {
   const FACTS = {
-    en: [/does use location|Does ARRVD use location at all\? Yes/, /iPhone/, /Malaysia and Japan/, /18 or over/, /13 or over/, /13 to 17/, /7 days/, /(?:detected late or not at all)/, /isn’t an emergency service/],
-    ja: [/位置情報を使います|位置情報を使いますか？ はい/, /iPhone/, /マレーシアと日本/, /18歳以上/, /13歳以上/, /13〜17歳/, /7日/, /検知が遅れたり、検知できなかったり/, /緊急サービスではありません/],
+    en: [/does use location|Does ARRVD use location at all\? Yes/, /iPhone/, /Malaysia, Japan and Singapore/, /18 or over/, /13 or over/, /13 to 17/, /7 days/, /(?:detected late or not at all)/, /isn’t an emergency service/],
+    ja: [/位置情報を使います|位置情報を使いますか？ はい/, /iPhone/, /マレーシア、日本、シンガポール/, /18歳以上/, /13歳以上/, /13〜17歳/, /7日/, /検知が遅れたり、検知できなかったり/, /緊急サービスではありません/],
   };
   for (const [path, lang] of Object.entries(PAGES)) {
     const t = visible(read(path));
