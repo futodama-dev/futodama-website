@@ -1656,6 +1656,17 @@ html[lang="ja"] .home-hero h1 {
   align-content: start;
 }
 
+.mini-card--draft-notice .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: 0.02em;
+  background: #e0492d; /* the red seal on the game's envelope (game --red) */
+}
+
 .draft-card-figure {
   grid-row: 1 / span 2;
   margin: 0;
