@@ -1654,6 +1654,7 @@ html[lang="ja"] .home-hero h1 {
   column-gap: var(--space-3);
   align-items: center;
   align-content: start;
+  border-color: rgba(224, 73, 45, 0.5); /* game seal red, same rule as the Oracle gold and Mojitsunagi green borders */
 }
 
 .mini-card--draft-notice .eyebrow::before {
