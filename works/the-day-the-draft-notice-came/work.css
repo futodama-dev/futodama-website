@@ -1,6 +1,13 @@
 /* 『召集令状が届いた日』の作品ページだけの追加（STEP 09-E）。HP 共通の style.css の後に読む。
    名前はすべて .work- で始まる。色・書体・余白は HP の変数（--navy・--radius・--space-* など）を使う。 */
 .work-sub { color: var(--navy); font-weight: 600; margin-left: auto; margin-right: auto; }
+/* Product label: Deep Navy text with the game's seal red as the small dot, the same rule as the other product pages. */
+.page-hero--red .eyebrow { color: var(--navy); }
+.page-hero--red .eyebrow::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 0.02em; background: #e0492d; }
+/* Play button in the first view (phones included), under the subtitle; the banner links to the game too. */
+.work-hero-cta { margin: var(--space-3) 0 0; }
+.work-hero-meta { font-size: 0.85rem; color: var(--navy); margin: var(--space-1) auto 0; }
+.work-kv-link { display: block; border-radius: var(--radius); }
 .work-kv { padding: 0 0 var(--space-3); }
 .work-kv .container { max-width: 900px; }
 .work-kv img { width: 100%; height: auto; border-radius: var(--radius); }
