@@ -84,7 +84,7 @@ test("the ARRVD calls to action match the phase", () => {
       const [id] = ids;
       assert.notEqual(id, MOJITSUNAGI_APP_ID);
       for (const [name, html] of Object.entries(all)) {
-        assert.equal(appStoreIds(html).length, 1, `${lang} ${name}: App Store link`);
+        assert.ok(appStoreIds(html).length >= 1, `${lang} ${name}: App Store link`);
         assert.doesNotMatch(html, /arrvd-status|Preparing for release|リリース準備中/, `${lang} ${name}: no pre-launch wording`);
       }
       // The App Store badge leads both heroes; the closing calls to action are the text button
@@ -94,12 +94,20 @@ test("the ARRVD calls to action match the phase", () => {
       for (const name of ["closing", "lp-closing"]) {
         assert.match(all[name], new RegExp(`class="btn btn-primary" target="_blank" rel="noopener noreferrer">${label}</a>`), `${lang} ${name}: download button`);
       }
-      // ARRVD is sold only in Japan and Malaysia: the country-less URL (US storefront) is a 404, so each page
-      // links to a storefront that has the app — JP on the Japanese pages, MY on the English pages.
-      const storefront = lang === "ja" ? "jp" : "my";
+      // ARRVD is sold only in Japan, Malaysia and Singapore: the country-less URL (US storefront) is a 404, so
+      // each page links to storefronts that have the app — JP only on the Japanese pages; on the English pages
+      // MY leads (badge and buttons) and every call to action also names Malaysia and Singapore, in that order.
+      const url = (storefront) => `https://apps.apple.com/${storefront}/app/arrvd/id${id}`;
+      const COUNTRIES = [["my", "Malaysia"], ["sg", "Singapore"]];
       for (const [name, html] of Object.entries(all)) {
-        for (const [href] of html.matchAll(/https:\/\/apps\.apple\.com\/[^"]*/g)) {
-          assert.equal(href, `https://apps.apple.com/${storefront}/app/arrvd/id${id}`, `${lang} ${name}`);
+        const hrefs = [...html.matchAll(/https:\/\/apps\.apple\.com\/[^"]*/g)].map((m) => m[0]);
+        const byCountry = COUNTRIES.map(([storefront]) => url(storefront));
+        const expected = lang === "ja" ? [url("jp")] : name === "lp-faq" ? byCountry : [url("my"), ...byCountry];
+        assert.deepEqual(hrefs, expected, `${lang} ${name}`);
+        if (lang === "en") {
+          for (const [storefront, country] of COUNTRIES) {
+            assert.match(html, new RegExp(`<a href="${url(storefront)}"(?: class="link-arrow")? target="_blank" rel="noopener noreferrer">${country}</a>`), `${name}: ${country}`);
+          }
         }
       }
       // ARRVD App Store clicks must count for arrvd: the id is in the generated registry block of script.js.

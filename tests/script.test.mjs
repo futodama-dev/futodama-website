@@ -121,8 +121,9 @@ test("STEP 110-10K: the guardian link and Malay pages are never counted; the gua
 test("ARRVD App Store calls to action: one outbound_cta per click, product from the registry, nothing off futodama.app", () => {
   const JP = "https://apps.apple.com/jp/app/arrvd/id6813303271";
   const MY = "https://apps.apple.com/my/app/arrvd/id6813303271";
+  const SG = "https://apps.apple.com/sg/app/arrvd/id6813303271";
   const registered = /"app_store:6813303271":"arrvd"/.test(CURRENT);
-  for (const [page, lang, href, pageProduct] of [["/", "en", MY, "site"], ["/ja/", "ja", JP, "site"], ["/arrvd/", "en", MY, "arrvd"], ["/ja/arrvd/", "ja", JP, "arrvd"]]) {
+  for (const [page, lang, href, pageProduct] of [["/", "en", MY, "site"], ["/ja/", "ja", JP, "site"], ["/arrvd/", "en", MY, "arrvd"], ["/ja/arrvd/", "ja", JP, "arrvd"], ["/", "en", SG, "site"], ["/arrvd/", "en", SG, "arrvd"]]) {
     const sent = run(CURRENT, page, { lang, clicks: [href] });
     // Until `registry link app_store 6813303271 --product arrvd` is applied, a click counts for the page's product
     // (the top page is "site"); after it, for arrvd on every page. Either way exactly one event per click.
