@@ -33,7 +33,7 @@ const SUPPORT = {
 const FACTS = {
   en: [/Privacy Act 2020/, /Privacy Officer/, /futodama, an individual developer based in Malaysia/, /20 working days/, /48 hours/, /about a day after/, /comparable to New Zealand’s Privacy Act 2020/, /Privacy Commissioner/, /as soon as practicable/, /13 to 17/],
   ja: [/Privacy Act 2020/, /プライバシー・オフィサー/, /マレーシアを拠点とする個人開発者 futodama/, /20営業日/, /48時間/, /約1日後/, /同等の保護/, /プライバシー・コミッショナー/, /実行できる限り早く/, /13〜17歳/],
-  ms: [/Privacy Act 2020/, /Pegawai Privasi/, /pembangun individu yang berpangkalan di Malaysia/, /20 hari bekerja/, /48 jam/, /kira-kira sehari/, /setanding dengan Privacy Act 2020/, /Privacy Commissioner/, /berkemungkinan besar menyebabkan/, /secepat yang boleh dilaksanakan/, /13 hingga 17/],
+  ms: [/Privacy Act 2020/, /Pegawai Privasi/, /pembangun individu yang berpangkalan di Malaysia/, /20 hari bekerja/, /48 jam/, /kira-kira sehari/, /setanding dengan Privacy Act 2020/, /Privacy Commissioner/, /berkemungkinan menyebabkan/, /secepat yang boleh dilaksanakan/, /13 hingga 17/],
 };
 const COUNTRIES = {
   en: /ARRVD serves people living in\s+Malaysia, Japan, Singapore and New Zealand\./,
@@ -158,5 +158,20 @@ test("the invitation page tells, in every language, who runs ARRVD, who sees the
     // The notice comes before "About invitations" so it is read before the practical details.
     const about = { en: "About invitations", ja: "招待について", ms: "Tentang jemputan" }[lang];
     assert.ok(sections[lang].indexOf(words[0]) < sections[lang].indexOf(`<h3>${about}</h3>`), `${lang}: order`);
+  }
+});
+
+test("STEP 349: the New Zealand part agrees with sections 7, 10 and 14 (purposes, invitation retention, processing places, consent asked first)", () => {
+  const RULES = {
+    en: { must: [/keeping consent records \(section 10\)/, /may use facilities in other countries/, /asks for your agreement to this in the app before you use it/], not: [/only to run your family/, /You agreed to this handling/], keep: /An invitation that isn’t accepted is deleted about a day after it expires \(48 hours after it was made\)/ },
+    ja: { must: [/同意の記録の保存（第10条）/, /ほかの国の設備を使うことがあります/, /使う前に、アプリでこの取り扱い/], not: [/お知らせを行うためだけに/, /に同意しています。この同意は/], keep: /作成から48時間）が切れた約1日後に削除します/ },
+    ms: { must: [/menyimpan rekod persetujuan \(seksyen 10\)/, /mungkin menggunakan kemudahan di negara lain/, /sebelum anda menggunakannya/], not: [/hanya untuk menjalankan pemberitahuan/, /Anda telah bersetuju dengan pengendalian ini/], keep: /Jemputan yang tidak diterima dipadam kira-kira sehari selepas tamat tempohnya \(48 jam selepas dibuat\)/ },
+  };
+  for (const [lang, path] of Object.entries(PRIVACY)) {
+    const html = read(path);
+    const nz = text(html.slice(html.indexOf('id="new-zealand"')));
+    for (const m of RULES[lang].must) assert.match(nz, m, `${lang}: ${m}`);
+    for (const m of RULES[lang].not) assert.doesNotMatch(nz, m, `${lang}: ${m}`);
+    assert.match(text(html), RULES[lang].keep, `${lang}: invitation retention in section 10`);
   }
 });
