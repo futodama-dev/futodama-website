@@ -94,11 +94,11 @@ test("the ARRVD calls to action match the phase", () => {
       for (const name of ["closing", "lp-closing"]) {
         assert.match(all[name], new RegExp(`class="btn btn-primary" target="_blank" rel="noopener noreferrer">${label}</a>`), `${lang} ${name}: download button`);
       }
-      // ARRVD is sold only in Japan, Malaysia and Singapore: the country-less URL (US storefront) is a 404, so
+      // ARRVD is sold only in Japan, Malaysia, Singapore and New Zealand: the country-less URL (US storefront) is a 404, so
       // each page links to storefronts that have the app — JP only on the Japanese pages; on the English pages
-      // MY leads (badge and buttons) and every call to action also names Malaysia and Singapore, in that order.
+      // MY leads (badge and buttons) and every call to action also names Malaysia, Singapore and New Zealand, in that order.
       const url = (storefront) => `https://apps.apple.com/${storefront}/app/arrvd/id${id}`;
-      const COUNTRIES = [["my", "Malaysia"], ["sg", "Singapore"]];
+      const COUNTRIES = [["my", "Malaysia"], ["sg", "Singapore"], ["nz", "New Zealand"]];
       for (const [name, html] of Object.entries(all)) {
         const hrefs = [...html.matchAll(/https:\/\/apps\.apple\.com\/[^"]*/g)].map((m) => m[0]);
         const byCountry = COUNTRIES.map(([storefront]) => url(storefront));

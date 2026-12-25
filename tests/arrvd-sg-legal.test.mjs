@@ -19,7 +19,7 @@ const text = (path) =>
 const LANGS = {
   en: {
     dir: "arrvd",
-    countries: "ARRVD serves people living in Malaysia, Japan and Singapore.",
+    countries: "ARRVD serves people living in Malaysia, Japan, Singapore and New Zealand.",
     s17: "17. Information for people in particular countries",
     dpo: "Data protection officer (Singapore).",
     marker: "we keep a minimal technical record of the deletion",
@@ -30,7 +30,7 @@ const LANGS = {
   },
   ja: {
     dir: "ja/arrvd",
-    countries: "ARRVD はマレーシア、日本、シンガポールにお住まいの方を対象にしています。",
+    countries: "ARRVD はマレーシア、日本、シンガポール、ニュージーランドにお住まいの方を対象にしています。",
     s17: "17. 特定の国にお住まいの方への情報",
     dpo: "データ保護責任者（シンガポール）。",
     marker: "削除の最小限の技術的な記録",
@@ -41,7 +41,7 @@ const LANGS = {
   },
   ms: {
     dir: "ms/arrvd",
-    countries: "kepada orang yang tinggal di Malaysia, Jepun dan Singapura.",
+    countries: "kepada orang yang tinggal di Malaysia, Jepun, Singapura dan New Zealand.",
     s17: "17. Maklumat untuk orang di negara tertentu",
     dpo: "Pegawai perlindungan data (Singapura).",
     marker: "kami menyimpan rekod teknikal minimum tentang pemadaman tersebut",
